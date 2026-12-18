@@ -143,16 +143,16 @@ Both state machines enforce strict state transition rules and will throw `StateM
 - `KlineCandle` - Represents a candlestick with OHLCV data (common module)
 - `FibaCandlesData` - Stores accumulated hour candles and calculated Fibonacci levels
 - `OrdersData` - Tracks current order state and parameters
-- `CandleEnvironment` / `FibaEnvironment` - Context objects passed to state machines
+- `CandleEnvironment` - Context object passed to the candle state machine states (`CandleState.getNext`)
 
 ## Key Configuration
 
 ### Environment Variables
 
-All configuration is loaded from `.env` file:
-- Database connections: PostgreSQL (port 5435), ClickHouse (port 8125)
-- Bybit API credentials (testnet): BYBIT_API_KEY, BYBIT_API_SECRET
-- Profile selection: PROD vs TEST mode
+The app reads process environment variables: `application.properties` holds `${...}` placeholders that `ConfigLoader` resolves from the environment. The tracked root `.env` is read by Docker Compose and only sets image versions (`CHVER`, `CHKVER`).
+- Database connections: `PG_HOST`, `PG_PORT`, `PG_DATABASE`, `PG_USER`, `PG_PASSWORD`, `PG_POOL_SIZE`; `CLICKHOUSE_HOST`, `CLICKHOUSE_PORT`, `CLICKHOUSE_DB`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD`. Host ports in `docker-compose.yaml`: PostgreSQL 5435, ClickHouse 8125
+- Bybit API: `BYBIT_API_KEY`, `BYBIT_API_SECRET`, `BYBIT_API_URL`
+- Profile selection: first argument of `Main`, `PROD` (default) or `TEST`
 
 ### Process Factory Settings
 
